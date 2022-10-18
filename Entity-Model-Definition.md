@@ -24,15 +24,15 @@ In the OpenTelemetry model, the resource section is composed of the attributes f
 Each of the following methods available are deterministic, i.e. every time you trigger them in a new JVM process, they will result in the same values.
 | Method Name | Return Type | Description |
 | :---------- | :---------- | :---------- |
-| counter(String) | String   | Returns the input string prefixed to a counter value. The counter is stateful and is linked to the input string. For example, count("cluster-name-") would return cluster-name-1, cluster-name-2, cluster-name-3 and so on for subsequent calls. |
-| UUIDFromStringCounter(String) | String | Returns a type 3 UUID based on the counter of the input string. So a call to this method with "entity" means UUID is generated with the value "entity1" and a subsequent call would result in the UUID being generated using "entity2" and so on. This ensures that the UUIDs are generated in sequence and are deterministic. |
-| roundRobin([String1, String2, ...]) | String | Returns one of the strings provided in the input list in a sequential and stateful manner. Returns String1, String2, String3 and so on for each subsequent call. |
-| alphanumericSequence(String) | String | Returns the next alphanumeric string derived from the input in a stateful manner. The next alphanumeric string means the rightmost character is incremented to the next character in the sequence. For example, alphanumericSequence("abc8") → "abc8" and next calls return "abc9", "abca", "abcb" and so on. |
+| counter(String INPUT) | String   | Returns the INPUT string prefixed to a counter value. The counter is stateful and is linked to the input string. For example, count("cluster-name-") would return cluster-name-1, cluster-name-2, cluster-name-3 and so on for subsequent calls. |
+| UUIDFromStringCounter(String INPUT) | String | Returns a type 3 UUID based on the counter of the INPUT string. So a call to this method with "entity" means UUID is generated with the value "entity1" and a subsequent call would result in the UUID being generated using "entity2" and so on. This ensures that the UUIDs are generated in sequence and are deterministic. |
+| roundRobin([String VAL1, String VAL2, ...]) | String | Returns one of the strings provided in the input list in a sequential and stateful manner. Returns VAL1, VAL2, VAL3 and so on for each subsequent call. |
+| alphanumericSequence(String INPUT) | String | Returns the next alphanumeric string derived from the INPUT in a stateful manner. The next alphanumeric string means the rightmost character is incremented to the next character in the sequence. For example, alphanumericSequence("abc8") → "abc8" and next calls return "abc9", "abca", "abcb" and so on. |
 | alphanumericSequenceFromEnv() | String | There might be cases where you want to set the starting string for the alphanumeric sequence yourself. To handle this use case, this expression method obtains the string stored in environment variable/system property for the ENV_ALPHANUMERIC key. This value is used as the seed value for the alphanumericSequence call. |
-| IPv4Sequence(<Input IPv4 String>) | String | Returns the next IPv4 address derived from the input in a stateful manner. The next IPv4 address means the rightmost possible octet is incremented. For example, IPv4Sequence("128.10.114.254") → "128.10.114.254" and next calls return "128.10.114.255", "128.10.115.1", "128.10.115.2" |
-| getLong(<Expression String>) | Long | An arithmetic expression is specified along with the count() method call, which always returns the value from a counter in the context of a specific attribute. For example, getLong("count() * 3 + 1") → 4 and next calls return 7, 10, 13 and so on. Obviously, you may omit the arithmetic expression and just use count() inside the getLong() call. |
-| getDouble(<Expression String>) | Double | An arithmetic expression is specified along with the count() method call, which always returns the value from a counter in the context of a specific attribute. Works exactly like getLong method except that it returns double values. For example, getDouble("count() / 4") → 0.25 and next calls return 0.5, 0.75, 1.0 and so on. |
-| getBoolean(<Expression String>) | Boolean | An arithmetic expression is specified along with count() method call, which whenever the expression evaluates to 0 returns false and true in all other cases. For example, getBoolean("count() % 2") → false and next calls return true, false, true and so on. |
+| IPv4Sequence(String START_IP) | String | Returns the next IPv4 address derived from the START_IP in a stateful manner. The next IPv4 address means the rightmost possible octet is incremented. For example, IPv4Sequence("128.10.114.254") → "128.10.114.254" and next calls return "128.10.114.255", "128.10.115.1", "128.10.115.2" |
+| getLong(String EXPRESSION) | Long | An arithmetic expression is specified along with the count() method call, which always returns the value from a counter in the context of a specific attribute. For example, getLong("count() * 3 + 1") → 4 and next calls return 7, 10, 13 and so on. Obviously, you may omit the arithmetic expression and just use count() inside the getLong() call. |
+| getDouble(String EXPRESSION) | Double | An arithmetic expression is specified along with the count() method call, which always returns the value from a counter in the context of a specific attribute. Works exactly like getLong method except that it returns double values. For example, getDouble("count() / 4") → 0.25 and next calls return 0.5, 0.75, 1.0 and so on. |
+| getBoolean(String EXPRESSION) | Boolean | An arithmetic expression is specified along with count() method call, which whenever the expression evaluates to 0 returns false and true in all other cases. For example, getBoolean("count() % 2") → false and next calls return true, false, true and so on. |
 
 These methods can be used separately or can also be combined to create fairly realistic attribute values. For example:
 * **Attribute name**: aws.instance.id  
@@ -57,11 +57,11 @@ The maps generated on subsequent calls are: {"app": "svc-vodka", "ip": "10.10.11
 In the entity model, we may want to express a parent-child relationship between some entities. This is primarily useful when you want to copy the attributes of the parent entity types into the child entity types without defining them separately for each of them and then having to make the changes everywhere in case there is a need to change them at a later time. It can also be useful to express these relationships in case the platform where you are sending the data also has the parent-child entity relationships and you want a similar representation in the tool to have some parallels.
 
 In our telemetry generator, such relationships are defined on the parent entity type and in each entry we describe one child entity type. For example, we want to have a relationship between a node and a pod. However, in the entity model we have let's say 5 nodes and 25 pods. Although a simple mapping wherein each node gets 5 pods is easy to do but it may not be as simple every time and you may want a different number of child entities for each parent entity. This is also handled via an expression method which looks like this:  
-`int distribution(int <BASE_VALUE>, int <EVERY_OTHER_INDEX>, int <MORE_VALUE>)`  
+`int distribution(int BASE_VALUE, int EVERY_OTHER_INDEX, int MORE_VALUE)`  
 The int value returned for each call of this method signifies the number of child entities to be mapped with each parent. The input parameters are defined as follows:  
-* The <BASE_VALUE> is the number of child entities that should be assigned to all the parent entities. This must be greater than 0. 
-* <EVERY_OTHER_INDEX> is a 1-based index value representing every Nth entity. For example, 3 here would mean every 3rd parent entity.
-* <MORE_VALUE> is the extra number of child entities that should be mapped to only the parent entities identified by <EVERY_OTHER_INDEX>.
+* The BASE_VALUE is the number of child entities that should be assigned to all the parent entities. This must be greater than 0. 
+* EVERY_OTHER_INDEX is a 1-based index value representing every Nth entity. For example, 3 here would mean every 3rd parent entity.
+* MORE_VALUE is the extra number of child entities that should be mapped to only the parent entities identified by EVERY_OTHER_INDEX.
 
 Let's look at this using an example definition:  
 `name: node `  
@@ -89,10 +89,10 @@ After the child entities run out, the expression starts picking the child entiti
 This is the section in the entity definition which allows you to perform attribute operations like copy from the parent to the child entities. Since this has to be performed after the rest of the model is generated internally including the parent-child types mapping, it is defined in a separate section for each entity. As of now we have the following two methods available:
 | Method Name | Description |
 | :---------- | :---------- |
-| copyFromParent(<PARENT_TYPE>, <ATTRIBUTE_KEY>) | To copy an attribute key-value from a parent entity type to the current (child) entity type. |
-| modifyFromParent(<PARENT_TYPE>, <PARENT_ATTR_KEY>, <TARGET_ATTRIBUTE>, <SUFFIX_EXPR>)  | Get the value of <PARENT_ATTR_KEY> attribute from <PARENT_TYPE>, evaluate the <SUFFIX_EXPR> and append the value to attribute value and set it as the value for <TARGET_ATTRIBUTE> in the current entity type. |
+| copyFromParent(String PARENT_TYPE, String ATTRIBUTE_KEY) | To copy an attribute key-value from a parent entity type to the current (child) entity type. |
+| modifyFromParent(String PARENT_TYPE, String PARENT_ATTR_KEY, String TARGET_ATTRIBUTE, String SUFFIX_EXPRESSION)  | Get the value of PARENT_ATTR_KEY attribute from PARENT_TYPE, evaluate the SUFFIX_EXPRESSION and append the value to attribute value and set it as the value for TARGET_ATTRIBUTE in the current entity type. |
 
-In both of the above expressions, the <PARENT_TYPE> specified must be the immediate parent of the current entity, that is, the <PARENT_TYPE> must have the current entity as its defined child in the childrenDistribution. An example:  
+In both of the above expressions, the PARENT_TYPE specified must be the immediate parent of the current entity, that is, the PARENT_TYPE must have the current entity as its defined child in the childrenDistribution. An example:  
 `name: pod `  
 `count: 75 `  
 `attributeOperations: `  
