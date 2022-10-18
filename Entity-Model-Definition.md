@@ -24,8 +24,7 @@ Each of the following methods available are deterministic, i.e. every time you t
 | :---------- | :---------- | :---------- |
 | counter(String) | String   | Returns the input string prefixed to a counter value. The counter is stateful and is linked to the input string. For example, count("cluster-name-") would return cluster-name-1, cluster-name-2, cluster-name-3 and so on for subsequent calls. |
 | UUIDFromStringCounter(String) | String | Returns a type 3 UUID based on the counter of the input string. So a call to this method with "entity" means UUID is generated with the value "entity1" and a subsequent call would result in the UUID being generated using "entity2". This ensures that the UUIDs are generated in sequence and are deterministic. |
-| roundRobin([String1, String2, ...]) | String | Returns one of the strings provided in the input list in a sequential and stateful manner.
-Returns String1, String2, String3 and so on for each subsequent call. |
+| roundRobin([String1, String2, ...]) | String | Returns one of the strings provided in the input list in a sequential and stateful manner. Returns String1, String2, String3 and so on for each subsequent call. |
 | alphanumericSequence(String) | String | Returns the next alphanumeric string derived from the input in a stateful manner. The next alphanumeric string means the rightmost character is incremented to the next character in the sequence.
 For example, alphanumericSequence("abc8") → "abc8" and next calls return "abc9", "abca", "abcb" and so on. |
 | alphanumericSequenceFromEnv() | String | There might be cases where you want to set the starting string for the alphanumeric sequence yourself. To handle this use case, this expression method obtains the string stored in environment variable/system property for the ENV_ALPHANUMERIC key. This value is used as the seed value for the alphanumericSequence call. |
