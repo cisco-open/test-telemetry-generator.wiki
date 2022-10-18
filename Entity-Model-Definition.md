@@ -10,9 +10,11 @@ In the definition of each entity the following fields must be provided:
 Other than the above mandatory fields, the following fields can also be defined for each entity:
 | Field | Description |
 | :---- | :---------- |
-| childrenDistribution | Used to define a parent-child type relationship between two entity types. You define the relationship on the parent entity as a list of key-value pairs in the format <CHILD_TYPE, DISTRIBUTION_EXPRESSION> where each pair defines a child type and an expression that should be evaluated for each parent entity to obtain the number of child type entities to be mapped as its children. See [Children Distribution Expressions](#children-distribution). |
-| attributeOperations | List of expressions that should be evaluated to perform certain operations for all entities of the defined type. For example, copying attributes from parent entities. See [Attribute Operation Expressions](#attribute-operations). |
+| childrenDistribution | Used to define a parent-child type relationship between two entity types. You define the relationship on the parent entity as a list of key-value pairs in the format <CHILD_TYPE, DISTRIBUTION_EXPRESSION> where each pair defines a child type and an expression that should be evaluated for each parent entity to obtain the number of child type entities to be mapped as its children. See [Children Distribution Expressions](#children-distribution-expressions). |
+| attributeOperations | List of expressions that should be evaluated to perform certain operations for all entities of the defined type. For example, copying attributes from parent entities. See [Attribute Operation Expressions](#attribute-operation-expressions). |
 | runtimeModifications | List of entity ADD, REMOVE or CHURN operations that should be performed when the data generation is in progress. See [Runtime Modifications](#runtime-modifications). |
+
+
 
 ## Attribute Value Expressions
 
@@ -51,7 +53,8 @@ The lists generated on subsequent calls are: ["abc1", "10.10.111.1", "xyz", 2 ],
 The maps generated on subsequent calls are: {"app": "svc-vodka", "ip": "10.10.111.1", "version": "latest"}, {"app": "svc-vodkb", "ip": "10.10.111.2", "version": "22.5.0-142"}, {"app": "svc-vodkc", "ip": "10.10.111.3", "version": "latest"} and so on.
 
 
-[Children Distribution Expressions](#children-distribution)
+## Children Distribution Expressions
+
 In the entity model, we may want to express a parent-child relationship between some entities. This is primarily useful when you want to copy the attributes of the parent entity types into the child entity types without defining them separately for each of them and then having to make the changes everywhere in case there is a need to change them at a later time. It can also be useful to express these relationships in case the platform where you are sending the data also has the parent-child entity relationships and you want a similar representation in the tool to have some parallels.
 
 In our telemetry generator, such relationships are defined on the parent entity type and in each entry we describe one child entity type. For example, we want to have a relationship between a node and a pod. However, in the entity model we have let's say 5 nodes and 25 pods. Although a simple mapping wherein each node gets 5 pods is easy to do but it may not be as simple every time and you may want a different number of child entities for each parent entity. This is also handled via an expression method which looks like this:
@@ -80,7 +83,8 @@ node3 - pod3, pod4
 After the child entities run out, the expression starts picking the child entities from the beginning again. In all the mapping operations, the entities are picked in order so that the mapping is always deterministic.
 
 
-[Attribute Operation Expressions](#attribute-operations)
+## Attribute Operation Expressions
+
 This is the section in the entity definition which allows you to perform attribute operations like copy from the parent to the child entities. Since this has to be performed after the rest of the model is generated internally including the parent-child types mapping, it is defined in a separate section for each entity. As of now we have the following two methods available:
 | Method Name | Description |
 | :---------- | :---------- |
@@ -97,7 +101,8 @@ Example:
 In the above example, node entity type is the immediate parent of the pod entity type. _copyFromParent_ method copies the node's cluster.name attribute value to the pod. Whereas, _modifyFromParent_ takes the attribute value in node's cluster.name appends "-pod-1" ("-pod-2", "-pod-3" and so on) as a suffix and sets it as the attribute value in pod's "pod.name" field.
 
 
-[Runtime Modifications](#runtime-modifications)
+## Runtime Modifications
+
 In real telemetry use cases, there are scenarios where an entity may become unavailable and other entities may have to be spun up in its place. This is called resource churn. For example a pod crashing and then Kubernetes bringing up a different pod for reconciling the desired state. By default, the telemetry data generator defines all the entities at the start and all the metrics/logs/traces data is posted against those entities. The optional runtime modifications section allows you to define scenarios where entities are added, removed or churned. The following fields are available to define each runtime modification for an entity type:
 | Field | Is Mandatory? | Description | 
 | :---- | :------------ | :---------- |
