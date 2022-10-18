@@ -19,6 +19,7 @@ The definition for each log has the following fields:
 ## Payload Frequency 
 You can define the optional field _globalPayloadFrequencySeconds_ in the log definition YAML file. It is the payload frequency to be used for all the logs that do not have payloadFrequencySeconds defined. The following table shows how the payload frequency is selected in different cases.
 | payloadFrequencySeconds defined at the log level? | globalPayloadFrequencySeconds is defined? | Value selected |
+| :----------- | :-------------- | :------------ |
 | Yes | No | payloadFrequencySeconds defined at the log level |
 | No | Yes | globalPayloadFrequencySeconds |
 | No | No | One of (15, 30, 45, 60, 75, 90) |
