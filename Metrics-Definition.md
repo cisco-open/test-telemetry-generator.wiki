@@ -1,6 +1,6 @@
 The metrics definition YAML file is used to define all the metrics that the data generator should generate for the specified entities/resources. Each metric type to be generated is defined in this file along with the following two fields which are applicable for all the metrics:
 * _payloadFrequencySeconds_: Number of seconds after which the metrics payloads are posted. You can override this at each metric level.
-* _payloadCount_: Number of payloads to be posted. You can override this at each metric level.
+* _payloadCount_: Number of payloads to be posted. You can override this at each metric level.  
 A live example of the definition file is available [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/metric-definition.yaml).
 
 The definition for each metric has the following fields:
