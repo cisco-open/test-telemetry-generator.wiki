@@ -5,7 +5,7 @@ In the definition of each entity the following fields must be provided:
 | :---- | :---------- |
 | name | Type of the entity to be defined. |
 | count | The number of entities of this type to be generated. |
-| attributes | List of key-value pairs in the format <ATTRIBUTE_NAME, VALUE_EXPRESSION> where each pair defines an attribute to be sent for the specified entity type and an expression for the value that should be evaluated to generate the value for that attribute. See [Attribute Value Expressions](#attributes). |
+| attributes | List of key-value pairs in the format <ATTRIBUTE_NAME, VALUE_EXPRESSION> where each pair defines an attribute to be sent for the specified entity type and an expression for the value that should be evaluated to generate the value for that attribute. See [Attribute Value Expressions](#attribute-value-expressions). |
 
 Other than the above mandatory fields, the following fields can also be defined for each entity:
 | Field | Description |
@@ -14,7 +14,8 @@ Other than the above mandatory fields, the following fields can also be defined 
 | attributeOperations | List of expressions that should be evaluated to perform certain operations for all entities of the defined type. For example, copying attributes from parent entities. See [Attribute Operation Expressions](#attribute-operations). |
 | runtimeModifications | List of entity ADD, REMOVE or CHURN operations that should be performed when the data generation is in progress. See [Runtime Modifications](#runtime-modifications). |
 
-[Attribute Value Expressions](#attributes)
+## Attribute Value Expressions
+
 In the OpenTelemetry model, the resource section is composed of the attributes for that entity/resource. In our model definition, we define each entity type and then we also specify the number of such entities to be generated. For example, we can say there's an entity type cluster and we want to have 5 clusters sending some telemetry data. Now each of these clusters will have the same set of attributes but the values must be different. To handle this in a succinct manner, instead of just providing hardcoded values for each entity type, we use expressions that are evaluated at runtime. These expressions leverage a variety of methods we have defined and listed below and use the [Jakarta Expression Language](https://jakarta.ee/specifications/expression-language/4.0/jakarta-expression-language-spec-4.0.html) for evaluation.
 Each of the following methods available are deterministic, i.e. every time you trigger them in a new JVM process, they will result in the same values.
 | Method Name | Return Type | Description |
