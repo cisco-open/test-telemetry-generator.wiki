@@ -59,6 +59,8 @@ By default, the start time and end time of each span is decided by equally distr
 * 0th-10th second for Span 2
 * 10th-20th second for Span 3
 * 20th-30th second for Span 4  
+
+
 You can override this behavior using the _spanStartTimePct_ and _spanEndTimePct_ fields for each span. Let us continue to consider the same example and set spanStartTimePct=10 and spanEndTimePct=90 for Span 2. Now, the start time and end time for Span 2 becomes (30*10/100)-(30*90/100) 3rd-27th second instead of the default 0th-10th. To represent asynchronous requests the reported end time of the span can exceed the specified frequency duration, hence you can define a value greater than 100 for _spanEndTimePct_.  
 The following points should be considered when overriding span times as described in this section:  
 * **Default timed child spans**: If the child spans of such a span have default time distribution, the total time distributed is the new overriden time. For example, the start and end times for Span 5 and Span 6 are 3-15 seconds and 15-27 seconds.
