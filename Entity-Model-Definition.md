@@ -15,6 +15,8 @@ Other than the above mandatory fields, the following fields can also be defined 
 | runtimeModifications | List of entity ADD, REMOVE or CHURN operations that should be performed when the data generation is in progress. See [Runtime Modifications](#runtime-modifications). |
 
 
+***
+
 
 ## Attribute Value Expressions
 
@@ -33,48 +35,53 @@ Each of the following methods available are deterministic, i.e. every time you t
 | getBoolean(<Expression String>) | Boolean | An arithmetic expression is specified along with count() method call, which whenever the expression evaluates to 0 returns false and true in all other cases. For example, getBoolean("count() % 2") → false and next calls return true, false, true and so on. |
 
 These methods can be used separately or can also be combined to create fairly realistic attribute values. For example:
-* **Attribute name**: aws.instance.id
-**Value Expression**: _alphanumericSequence("ia1").concat("-").concat(alphanumericSequence("bims1tec7"))_
+* **Attribute name**: aws.instance.id  
+**Value Expression**: _alphanumericSequence("ia1").concat("-").concat(alphanumericSequence("bims1tec7"))_  
 **Values in sequence**: ia1-bims1tec7, ia2-bims1tec8, ia3-bims1tec9, ia4-bims1teca
-* **Attribute name**: host.filesystem.mount_point
-**Value Expression**: _counter("/dev/sda")_
+* **Attribute name**: host.filesystem.mount_point  
+**Value Expression**: _counter("/dev/sda")_  
 **Values in sequence**: /dev/sda1, /dev/sda2, /dev/sda3
 
 For attributes values of List and Map types, you can use the same expressions and specify literal attribute value. For example:
-* List → _'[ counter("abc"), IPv4Sequence("10.10.111.1"), "xyz", getLong("count() * 2") ]'_
+* List → _'[ counter("abc"), IPv4Sequence("10.10.111.1"), "xyz", getLong("count() * 2") ]'_  
 The lists generated on subsequent calls are: ["abc1", "10.10.111.1", "xyz", 2 ], ["abc2", "10.10.111.2", "xyz", 4], ["abc3", "10.10.111.3", "xyz", 6] and so on.
-* Map → _{"app": alphanumericSequence("svc-vodka"), "ip": IPv4Sequence("10.10.111.1"), "version": roundRobin(["latest", "22.5.0-142"])}_
+* Map → _{"app": alphanumericSequence("svc-vodka"), "ip": IPv4Sequence("10.10.111.1"), "version": roundRobin(["latest", "22.5.0-142"])}_  
 The maps generated on subsequent calls are: {"app": "svc-vodka", "ip": "10.10.111.1", "version": "latest"}, {"app": "svc-vodkb", "ip": "10.10.111.2", "version": "22.5.0-142"}, {"app": "svc-vodkc", "ip": "10.10.111.3", "version": "latest"} and so on.
+
+
+***
 
 
 ## Children Distribution Expressions
 
 In the entity model, we may want to express a parent-child relationship between some entities. This is primarily useful when you want to copy the attributes of the parent entity types into the child entity types without defining them separately for each of them and then having to make the changes everywhere in case there is a need to change them at a later time. It can also be useful to express these relationships in case the platform where you are sending the data also has the parent-child entity relationships and you want a similar representation in the tool to have some parallels.
 
-In our telemetry generator, such relationships are defined on the parent entity type and in each entry we describe one child entity type. For example, we want to have a relationship between a node and a pod. However, in the entity model we have let's say 5 nodes and 25 pods. Although a simple mapping wherein each node gets 5 pods is easy to do but it may not be as simple every time and you may want a different number of child entities for each parent entity. This is also handled via an expression method which looks like this:
-`int distribution(int <BASE_VALUE>, int <EVERY_OTHER_INDEX>, int <MORE_VALUE>)`
-The int value returned for each call of this method signifies the number of child entities to be mapped with each parent. The input parameters are defined as follows:
+In our telemetry generator, such relationships are defined on the parent entity type and in each entry we describe one child entity type. For example, we want to have a relationship between a node and a pod. However, in the entity model we have let's say 5 nodes and 25 pods. Although a simple mapping wherein each node gets 5 pods is easy to do but it may not be as simple every time and you may want a different number of child entities for each parent entity. This is also handled via an expression method which looks like this:  
+`int distribution(int <BASE_VALUE>, int <EVERY_OTHER_INDEX>, int <MORE_VALUE>)`  
+The int value returned for each call of this method signifies the number of child entities to be mapped with each parent. The input parameters are defined as follows:  
 * The <BASE_VALUE> is the number of child entities that should be assigned to all the parent entities. This must be greater than 0. 
 * <EVERY_OTHER_INDEX> is a 1-based index value representing every Nth entity. For example, 3 here would mean every 3rd parent entity.
 * <MORE_VALUE> is the extra number of child entities that should be mapped to only the parent entities identified by <EVERY_OTHER_INDEX>.
 
-Let's look at this using an example definition:
-`name: node `
-`count: 3 `
-`childrenDistribution: `
-    `pod: 'distribution(2, 2, 3)'`
-In this example, we have specified that every node should get 2 pods and every 2nd node should get extra 3 pods. As a result, the pod count for each of the nodes in order would be:
-node1 - 2 pods
-node2 - 5 pods
-node3 - 2 pods
+Let's look at this using an example definition:  
+`name: node `  
+`count: 3 `  
+`childrenDistribution: `  
+&nbsp;&nbsp;&nbsp;&nbsp;`pod: 'distribution(2, 2, 3)'`  
+In this example, we have specified that every node should get 2 pods and every 2nd node should get extra 3 pods. As a result, the pod count for each of the nodes in order would be:  
+node1 - 2 pods  
+node2 - 5 pods  
+node3 - 2 pods  
 
-Obviously, pod must be a defined entity in the model and the count of pods defined is also considered. In the above example, the distribution expression mapped 9 pods in total. If the count of pods in the definition file is set to be more than 9, all the remaining unmapped child entities (pods) are mapped to the last parent (node3). On the other hand, if the number of pods defined is less than 9, this results in a many-many mapping as follows:
-
-Consider pod count = 5. In this case, the same distribution expression results in the following mapping:
-node1 - pod1, pod2
-node2 - pod3, pod4, pod5, pod1, pod2
-node3 - pod3, pod4
+Obviously, pod must be a defined entity in the model and the count of pods defined is also considered. In the above example, the distribution expression mapped 9 pods in total. If the count of pods in the definition file is set to be more than 9, all the remaining unmapped child entities (pods) are mapped to the last parent (node3). On the other hand, if the number of pods defined is less than 9, this results in a many-many mapping as follows:  
+Consider pod count = 5. In this case, the same distribution expression results in the following mapping:  
+node1 - pod1, pod2  
+node2 - pod3, pod4, pod5, pod1, pod2  
+node3 - pod3, pod4  
 After the child entities run out, the expression starts picking the child entities from the beginning again. In all the mapping operations, the entities are picked in order so that the mapping is always deterministic.
+
+
+***
 
 
 ## Attribute Operation Expressions
@@ -85,14 +92,16 @@ This is the section in the entity definition which allows you to perform attribu
 | copyFromParent(<PARENT_TYPE>, <ATTRIBUTE_KEY>) | To copy an attribute key-value from a parent entity type to the current (child) entity type. |
 | modifyFromParent(<PARENT_TYPE>, <PARENT_ATTR_KEY>, <TARGET_ATTRIBUTE>, <SUFFIX_EXPR>)  | Get the value of <PARENT_ATTR_KEY> attribute from <PARENT_TYPE>, evaluate the <SUFFIX_EXPR> and append the value to attribute value and set it as the value for <TARGET_ATTRIBUTE> in the current entity type. |
 
-In both of the above expressions, the <PARENT_TYPE> specified must be the immediate parent of the current entity, that is, the <PARENT_TYPE> must have the current entity as its defined child in the childrenDistribution. 
-Example:
-`name: pod `
-`count: 75 `
-`attributeOperations: `
-     `-'copyFromParent("node", "cluster.name")'`
-     `-'modifyFromParent("node", "cluster.name", "pod.name", "counter(\"-pod-\")")'`
+In both of the above expressions, the <PARENT_TYPE> specified must be the immediate parent of the current entity, that is, the <PARENT_TYPE> must have the current entity as its defined child in the childrenDistribution. An example:  
+`name: pod `  
+`count: 75 `  
+`attributeOperations: `  
+&nbsp;&nbsp;&nbsp;&nbsp;`-'copyFromParent("node", "cluster.name")'`  
+&nbsp;&nbsp;&nbsp;&nbsp;`-'modifyFromParent("node", "cluster.name", "pod.name", "counter(\"-pod-\")")'`  
 In the above example, node entity type is the immediate parent of the pod entity type. _copyFromParent_ method copies the node's cluster.name attribute value to the pod. Whereas, _modifyFromParent_ takes the attribute value in node's cluster.name appends "-pod-1" ("-pod-2", "-pod-3" and so on) as a suffix and sets it as the attribute value in pod's "pod.name" field.
+
+
+***
 
 
 ## Runtime Modifications
@@ -105,6 +114,9 @@ In real telemetry use cases, there are scenarios where an entity may become unav
 | modificationQuantity | Yes | Quantity of entities to ADD, REMOVE or CHURN (REMOVE and then ADD). For REMOVE and CHURN type of modifications, this number cannot be higher than the specified count of the entity. |
 | startAfterMinutes | No | Instead of starting right away, start after 'N' number of minutes from the time when the data generation process was started. | 
 | endAfterMinutes | Yes | Minutes after which to end the modification loop running every modificationFrequencyMinutes. This number is from the start of the data generation process even if the startAfterMinutes is defined. This is mandatory because we generate these entities at the start of the data generation process due to parent-child mapping constraints and we need to calculate the total count of entities needed during the data generation process. | 
+
+
+***
 
 ### Expressions implementation
 The attribute expressions and the children distribution expression is implemented [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/jel/methods/EntityModelExpressions.java) while the attribute operations expressions are implemented [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/EntityModelGenerator.java#L260).
