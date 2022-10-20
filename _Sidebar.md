@@ -1,4 +1,4 @@
-* [User Guide](https://github.com/cisco-open/test-telemetry-generator/wiki/User-Guide)  
+* [Home](https://github.com/cisco-open/test-telemetry-generator/wiki)  
     * [As a library](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-library)
     * [As a CLI](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition)
     * [Entity Model Definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition)
