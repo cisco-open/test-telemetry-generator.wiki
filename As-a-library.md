@@ -2,9 +2,9 @@ In this mode, you can download the JAR file from the release artifacts and impor
 
 ## Contents
 * [Pre-requisites](#pre-requisites)  
-[Input definitions](#input-definitions)  
-[AuthHandler and PayloadHandler](#authhandler-and-payloadhandler)  
-[Running the generator](#running-the-generator)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Input definitions](#input-definitions)  
+&nbsp;&nbsp;&nbsp;&nbsp;[AuthHandler and PayloadHandler](#authhandler-and-payloadhandler)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Running the generator](#running-the-generator)  
 * [Logging](#logging)
 * [Transport Storage](#transport-storage)
 * [Programmatic monitoring of data generation](#programmatic-monitoring-of-data-generation)
