@@ -36,16 +36,16 @@ Each of the following methods available are deterministic, i.e. every time you t
 
 These methods can be used separately or can also be combined to create fairly realistic attribute values. For example:
 * **Attribute name**: aws.instance.id  
-**Value Expression**: _alphanumericSequence("ia1").concat("-").concat(alphanumericSequence("bims1tec7"))_  
+**Value Expression**: `alphanumericSequence("ia1").concat("-").concat(alphanumericSequence("bims1tec7"))`  
 **Values in sequence**: ia1-bims1tec7, ia2-bims1tec8, ia3-bims1tec9, ia4-bims1teca
 * **Attribute name**: host.filesystem.mount_point  
-**Value Expression**: _counter("/dev/sda")_  
+**Value Expression**: `counter("/dev/sda")`  
 **Values in sequence**: /dev/sda1, /dev/sda2, /dev/sda3
 
 For attributes values of List and Map types, you can use the same expressions and specify literal attribute value. For example:
-* List → _'[ counter("abc"), IPv4Sequence("10.10.111.1"), "xyz", getLong("count() * 2") ]'_  
+* List → `'[ counter("abc"), IPv4Sequence("10.10.111.1"), "xyz", getLong("count() * 2") ]'`  
 The lists generated on subsequent calls are: ["abc1", "10.10.111.1", "xyz", 2 ], ["abc2", "10.10.111.2", "xyz", 4], ["abc3", "10.10.111.3", "xyz", 6] and so on.
-* Map → _{"app": alphanumericSequence("svc-vodka"), "ip": IPv4Sequence("10.10.111.1"), "version": roundRobin(["latest", "22.5.0-142"])}_  
+* Map → `'{"app": alphanumericSequence("svc-vodka"), "ip": IPv4Sequence("10.10.111.1"), "version": roundRobin(["latest", "22.5.0-142"])}'`  
 The maps generated on subsequent calls are: {"app": "svc-vodka", "ip": "10.10.111.1", "version": "latest"}, {"app": "svc-vodkb", "ip": "10.10.111.2", "version": "22.5.0-142"}, {"app": "svc-vodkc", "ip": "10.10.111.3", "version": "latest"} and so on.
 
 
@@ -64,10 +64,12 @@ The int value returned for each call of this method signifies the number of chil
 * MORE_VALUE is the extra number of child entities that should be mapped to only the parent entities identified by EVERY_OTHER_INDEX.
 
 Let's look at this using an example definition:  
-`name: node `  
-`count: 3 `  
-`childrenDistribution: `  
-&nbsp;&nbsp;&nbsp;&nbsp;`pod: 'distribution(2, 2, 3)'`  
+```
+name: node
+count: 3
+childrenDistribution:
+  pod: 'distribution(2, 2, 3)
+```
 In this example, we have specified that every node should get 2 pods and every 2nd node should get extra 3 pods. As a result, the pod count for each of the nodes in order would be:  
 node1 - 2 pods  
 node2 - 5 pods  
@@ -93,11 +95,13 @@ This is the section in the entity definition which allows you to perform attribu
 | modifyFromParent(String PARENT_TYPE, String PARENT_ATTR_KEY, String TARGET_ATTRIBUTE, String SUFFIX_EXPRESSION)  | Get the value of PARENT_ATTR_KEY attribute from PARENT_TYPE, evaluate the SUFFIX_EXPRESSION and append the value to attribute value and set it as the value for TARGET_ATTRIBUTE in the current entity type. |
 
 In both of the above expressions, the PARENT_TYPE specified must be the immediate parent of the current entity, that is, the PARENT_TYPE must have the current entity as its defined child in the childrenDistribution. An example:  
-`name: pod `  
-`count: 75 `  
-`attributeOperations: `  
-&nbsp;&nbsp;&nbsp;&nbsp;`-'copyFromParent("node", "cluster.name")'`  
-&nbsp;&nbsp;&nbsp;&nbsp;`-'modifyFromParent("node", "cluster.name", "pod.name", "counter(\"-pod-\")")'`  
+```
+name: pod
+count: 75
+attributeOperations:
+  -'copyFromParent("node", "cluster.name")'
+  -'modifyFromParent("node", "cluster.name", "pod.name", "counter(\"-pod-\")")'
+```
 In the above example, node entity type is the immediate parent of the pod entity type. _copyFromParent_ method copies the node's cluster.name attribute value to the pod. Whereas, _modifyFromParent_ takes the attribute value in node's cluster.name appends "-pod-1" ("-pod-2", "-pod-3" and so on) as a suffix and sets it as the attribute value in pod's "pod.name" field.
 
 
