@@ -7,6 +7,7 @@ In this mode, you can download the JAR file from the release artifacts and impor
 [Running the generator](#running-the-generator)  
 * [Logging](#logging)
 * [Transport Storage](#transport-storage)
+* [Programmatic monitoring of data generation](#programmatic-monitoring-of-data-generation)
 
 ***
 
