@@ -10,6 +10,6 @@ Whichever mode you prefer, the tool needs to understand the schema/spec of the d
 * [Logs definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition)
 * [Traces definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition)
 
-The [FAQ](https://github.com/cisco-open/test-telemetry-generator/wiki/FAQ) deals with a few questions on flexibility and more control on the execution side and the [Design](https://github.com/cisco-open/test-telemetry-generator/wiki/Design) page describes the design of the tool.  
+The [FAQ](https://github.com/cisco-open/test-telemetry-generator/wiki/FAQ) deals with a few questions on flexibility and more control on the execution.  
 
 Please open issues on the repo in case you'd like some more details added to this wiki.
