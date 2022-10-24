@@ -6,5 +6,4 @@
     * [Logs Definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition)
     * [Traces Definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition)
     * [Attribute Value Expressions for Metrics, Logs & Traces](https://github.com/cisco-open/test-telemetry-generator/wiki/Attribute-Value-Expressions-for-Metrics,-Logs-&-Traces)
-* [Design](https://github.com/cisco-open/test-telemetry-generator/wiki/Design)
 * [FAQ](https://github.com/cisco-open/test-telemetry-generator/wiki/FAQ)
