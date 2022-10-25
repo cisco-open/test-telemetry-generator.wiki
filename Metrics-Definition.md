@@ -11,14 +11,14 @@ A live example of the definition file is available [here](https://github.com/cis
 | valueFunction | Yes   | Arithmetic expression to be evaluated to obtain the metric value. See [Value Function Expressions](#value-function-expressions). |
 | reportingEntities | Yes | List of entity names (which are defined in [entity model definition YAML](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition)) that should report this metric. |
 | aggregationTemporality | Yes, only valid if otelType = sum | Aggregation temporality of this sum metric. Valid values: delta, cumulative. |
-| quantiles | Yes, only valid if otelType = summary | Quantiles/Percentiles for which the corresponding values have to be sent for summary type of metrics. |
+| quantiles | Yes, only valid if otelType = summary | Quantiles/Percentiles for which the corresponding values have to be sent for the summary type of metrics. |
 | isMonotonic | No, only valid if otelType = sum | Indicates if the value of this sum metric always increases. |
-| isDouble | No | Double values are generated for the metric if set to true. Values for summary type of metric are always double. |
+| isDouble | No | Double values are generated for the metric if set to true. Values for the summary type of metric are always double. |
 | attributes | No | List of key-value pairs in the format <ATTRIBUTE_NAME, VALUE_EXPRESSION> where each pair defines an attribute to be sent for this span and an expression that should be evaluated to generate the value for that attribute. See [Attribute Value Expressions](https://github.com/cisco-open/test-telemetry-generator/wiki/Attribute-Value-Expressions-for-Metrics,-Logs-&-Traces). | 
 | payloadFrequencySeconds | No | Optional override for this metric to specify the number of seconds after which this metric is posted. If not specified, the global payloadFrequencySeconds is used. | 
 | payloadCount | No | Optional override for this metric to specify the number of times this metric is posted. If not specified, the global payloadCount is used. | 
 
-Each metric defined is posted as part of each payload for all of entities which are of type reportingEntities. For example, if payloadCount is 10, a metric is defined on pod type of entity and the number of pods is set to 25. For each of the 10 payloads sent, the metric is sent for all 25 pods.
+Each metric defined is posted as part of each payload for all entities which are of type reportingEntities. For example, if payloadCount is 10, a metric is defined on the pod type of entity and the number of pods is set to 25. For each of the 10 payloads sent, the metric is sent for all 25 pods.
 
 
 ***
@@ -28,7 +28,7 @@ Each metric defined is posted as part of each payload for all of entities which 
 
 The value function expression specified for each metric must be a defined using custom expression method that should return a double value when evaluated using the Jakarta Expression Language (JEL) processor.  
 It is important to note here that all the entities reporting the metric get the same metric value in the same payload. The valueFunction is evaluated for the metric and the same value is provided to all the entities. The metric generator threads are invoked every X number of seconds and that metric is reported in each invocation, for all of the entities specified in the definition. The next time that the thread is invoked, the value is updated based on the expression provided in the valueFunction. This is done to optimise functional test scenarios and the generator performance.  
-The following table lists functions that test data generator tool provides which should be used in value functions:
+The following table lists functions that the test data generator tool provides which should be used in value functions:
 | Method Name | Description |
 | :---------- | :---------- |
 | arithmeticSequence(double START_VALUE, double ADD_VALUE, String EXPRESSION) | Gets the 'N'th value in an arithmetic progression where N = current payload count. The value thus obtained can be further modified with a basic arithmetic expression. <br/> Example: `arithmeticSequence(3, 2, "*5")` <br/> First payload → (3 + (2*0)) * 5 = 15 <br/> Second payload → (3 + (2*1)) * 5 = 25 <br/> Third payload → (3 + (2*2)) * 5 = 35 and so on. |
@@ -45,10 +45,10 @@ For the gauge and sum metric types, the above functions work but each summary me
 * `arithmeticSequenceSummary(double START_VALUE, double ADD_VALUE, String EXPRESSION, int COUNT)`
 * `controlledRandomSummary(double MIN, double MAX, String EXPRESSION, int COUNT)`
 
-In such cases, the evaluation happens COUNT number of times to obtain the required values. For the deterministic sequence methods, these values follow the same formula and the N for current payload count also remains the same. For example:  
+In such cases, the evaluation happens COUNT number of times to obtain the required values. For the deterministic sequence methods, these values follow the same formula and the N for the current payload count also remains the same. For example:  
 `geometricSequenceSummary(3, 2, "*5", 5)`  
 First payload values → [15, 30, 60, 120, 240]  
 Second payload values → [30, 60, 120, 240, 480]  
 Third payload values → [60, 120, 240, 480, 960] and so on.  
 
-If, for any reason, a single value function is used for a summary metric, the same value is used with COUNT = 5 to obtain the summary statistics.
+If for any reason, a single value function is used for a summary metric, the same value is used with COUNT = 5 to obtain the summary statistics.
