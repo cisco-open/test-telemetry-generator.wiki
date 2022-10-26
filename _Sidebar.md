@@ -1,6 +1,6 @@
 * [Home](https://github.com/cisco-open/test-telemetry-generator/wiki)  
     * [As a library](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-library)
-    * [As a CLI](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition)
+    * [As a CLI](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-CLI)
     * [Entity Model Definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition)
     * [Metrics Definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Metrics-Definition)
     * [Logs Definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition)
