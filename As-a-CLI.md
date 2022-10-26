@@ -25,6 +25,7 @@ Once you have this YAML ready, this should be provided to the CLI, along with th
 | :---------------- | :--------------- | :---------- |
 | t | target | Path to the YAML containing details of the environment to target. |
 
+See `target.yaml` for [REST](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/cli-target-rest.yaml) & [gRPC](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/cli-target-grpc.yaml) transports.
 
 ## Logging
 We are using logback for printing out the log messages and by default the message level is INFO. The messages will be written to the STDOUT as well as in the logs/generator.log file. At the default INFO level, some high level information about the status of the data generation is provided. In case you are running into an issue or you simply want to see all the data that is being generated in OpenTelemetry format, simply set LOG_LEVEL=DEBUG in the environment.
