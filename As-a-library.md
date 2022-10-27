@@ -55,10 +55,9 @@ The generator needs an instance of `PayloadHandler` so you write your own implem
 ### Running the generator
 Once you have the instances of `GeneratorInput` and `PayloadHandler` instance ready, the main class `TelemetryGenerator` can be initialized and the data generation process started as follows:  
 ```
-TelemetryGenerator telemetryGenerator = new TelemetryGenerator(generatorInput, payloadHandler, true);
+TelemetryGenerator telemetryGenerator = new TelemetryGenerator(generatorInput, payloadHandler);
 telemetryGenerator.runGenerator();
 ```
-The boolean parameter is for storing the status of posting each of these payloads and the payloads themselves payloads posted. Read more about them [below](#transport-storage).  
 
 
 ***
@@ -72,8 +71,10 @@ We are using logback for printing out the log messages and by default the messag
 
 
 ## Transport Storage
-As mentioned above, the main `TelemetryGenerator` class accepts a boolean to flag if you want all the OpenTelemetry payloads that are being posted to be stored along with the boolean status of whether posting of that particular payload to the specified endpoint was successful or not. These are stored in memory so if you do not need this, setting this to `false` while initializing the `TelemetryGenerator` is preferable. If being used, after the data generation is complete, the object storing these can be fetched as follows:  
+The main `TelemetryGenerator` class accepts a boolean to flag if you want all the OpenTelemetry payloads that are being posted to be stored along with the boolean status of whether posting of that particular payload to the specified endpoint was successful or not. These are stored in memory so if you do not need this, setting this to `false` while initializing the `TelemetryGenerator` is preferable. If being used, after the data generation is complete, the object storing these can be fetched as follows:  
 ```
+TelemetryGenerator telemetryGenerator = new TelemetryGenerator(generatorInput, payloadHandler, true);
+telemetryGenerator.runGenerator();
 TransportStorage transportStorage = telemetryGenerator.getTransportStorage();
 ```
 The [TransportStorage](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/transport/TransportStorage.java) class has all the data stored in maps:  
