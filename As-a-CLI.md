@@ -17,8 +17,8 @@ As of the first release, we support posting to any target environment over REST 
 | username   | Yes | Username for the basic authorization. |
 | password   | Yes | Password for the basic authorization. |
 | restURL    | No  | Endpoint URL, only required if you want to post the data using REST APIs. |
-| gRPCHost   | No  | gRPC host, only required if you want to post the data using gRPC. |
-| gRPCPort   | No  | gRPC port, only required if you want to post the data using gRPC. |
+| grpchost   | No  | gRPC host, only required if you want to post the data using gRPC. |
+| grpcport   | No  | gRPC port, only required if you want to post the data using gRPC. |
 
 Once you have this YAML ready, this should be provided to the CLI, along with the input definitions, using the below option:  
 | Short form option | Long form option | Description |
