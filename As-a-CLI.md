@@ -14,8 +14,9 @@ As mentioned in the [User Guide](https://github.com/cisco-open/test-telemetry-ge
 As of the first release, we support posting to any target environment over REST or gRPC using Basic authorization via CLI. The target environment where you want to post the generated telemetry data is specified by a YAML file which has the following fields:  
 | Field Name | Is Mandatory? | Description |
 | :--------- | :------------ | :---------- |
-| username   | Yes | Username for the basic authorization. |
-| password   | Yes | Password for the basic authorization. |
+| authMode   | Yes | Authorization mode. Valid values - none, basic. |
+| username   | No | Username for the basic authorization. Mandatory if authMode=basic. |
+| password   | No | Password for the basic authorization. Mandatory if authMode=basic. |
 | restURL    | No  | Endpoint URL, only required if you want to post the data using REST APIs. |
 | grpchost   | No  | gRPC host, only required if you want to post the data using gRPC. |
 | grpcport   | No  | gRPC port, only required if you want to post the data using gRPC. |
