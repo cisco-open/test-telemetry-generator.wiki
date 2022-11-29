@@ -39,7 +39,10 @@ public interface AuthHandler {
     String getAuthString();
 }
 ```
-As of the first release, we only have `BasicAuthHandler` available which accepts a username and a password. We will soon add support for OAuth authorization which provides a Bearer token.
+Currently we have:
+* `NoAuthHandler` which would lead to no `Authorization` header sent with the request
+* `BasicAuthHandler` available which accepts a username and a password
+We will soon add support for OAuth authorization which provides a Bearer token.
 
 The other interface is the `PayloadHandler` which is responsible for posting the metrics, logs and traces packets to an endpoint. It is also fairly simple with a single method only returning a boolean indicating whether the payload was posted successfully.  
 ```
