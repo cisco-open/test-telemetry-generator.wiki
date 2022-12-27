@@ -1,4 +1,4 @@
-The metrics definition YAML file is used to define all the metrics that the data generator should generate for the specified entities/resources. Each metric type to be generated is defined in this file along with the following two fields which are applicable for all the metrics:
+The metrics definition YAML file is used to define all the metrics that the data generator should generate for the specified resources. Each metric type to be generated is defined in this file along with the following two fields which are applicable for all the metrics:
 * _payloadFrequencySeconds_: Number of seconds after which the metrics payloads are posted. You can override this at each metric level.
 * _payloadCount_: Number of payloads to be posted. You can override this at each metric level.  
 
@@ -9,7 +9,7 @@ A live example of the definition file is available [here](https://github.com/cis
 | unit  | Yes           | Unit of the metric; is sent as it is in the OTel packet. |
 | otelType | Yes        | OpenTelemetry metric type. Supported types are: summary, sum, gauge. |
 | valueFunction | Yes   | Arithmetic expression to be evaluated to obtain the metric value. See [Value Function Expressions](#value-function-expressions). |
-| reportingEntities | Yes | List of entity names (which are defined in [entity model definition YAML](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition)) that should report this metric. |
+| reportingResources | Yes | List of resource names (which are defined in [resource model definition YAML](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition)) that should report this metric. |
 | aggregationTemporality | Yes, only valid if otelType = sum | Aggregation temporality of this sum metric. Valid values: delta, cumulative. |
 | quantiles | Yes, only valid if otelType = summary | Quantiles/Percentiles for which the corresponding values have to be sent for the summary type of metrics. |
 | isMonotonic | No, only valid if otelType = sum | Indicates if the value of this sum metric always increases. |
@@ -18,7 +18,7 @@ A live example of the definition file is available [here](https://github.com/cis
 | payloadFrequencySeconds | No | Optional override for this metric to specify the number of seconds after which this metric is posted. If not specified, the global payloadFrequencySeconds is used. | 
 | payloadCount | No | Optional override for this metric to specify the number of times this metric is posted. If not specified, the global payloadCount is used. | 
 
-Each metric defined is posted as part of each payload for all entities which are of type reportingEntities. For example, if payloadCount is 10, a metric is defined on the pod type of entity and the number of pods is set to 25. For each of the 10 payloads sent, the metric is sent for all 25 pods.
+Each metric defined is posted as part of each payload for all resources which are of type reportingResources. For example, if payloadCount is 10, a metric is defined on the pod type of resource and the number of pods is set to 25. For each of the 10 payloads sent, the metric is sent for all 25 pods.
 
 
 ***
@@ -27,7 +27,7 @@ Each metric defined is posted as part of each payload for all entities which are
 ## Value Function Expressions
 
 The value function expression specified for each metric must be a defined using custom expression method that should return a double value when evaluated using the Jakarta Expression Language (JEL) processor.  
-It is important to note here that all the entities reporting the metric get the same metric value in the same payload. The valueFunction is evaluated for the metric and the same value is provided to all the entities. The metric generator threads are invoked every X number of seconds and that metric is reported in each invocation, for all of the entities specified in the definition. The next time that the thread is invoked, the value is updated based on the expression provided in the valueFunction. This is done to optimise functional test scenarios and the generator performance.  
+It is important to note here that all the resources reporting the metric get the same metric value in the same payload. The valueFunction is evaluated for the metric and the same value is provided to all the resources. The metric generator threads are invoked every X number of seconds and that metric is reported in each invocation, for all of the resources specified in the definition. The next time that the thread is invoked, the value is updated based on the expression provided in the valueFunction. This is done to optimise functional test scenarios and the generator performance.  
 The following table lists functions that the test data generator tool provides which should be used in value functions:
 | Method Name | Description |
 | :---------- | :---------- |
