@@ -1,4 +1,4 @@
-The logs definition YAML file defines all the logs that the data generator should generate for the specified entities/resources. Each log type to be generated is defined in this file along with the following field which is applicable for all the logs:
+The logs definition YAML file defines all the logs that the data generator should generate for the specified resources. Each log type to be generated is defined in this file along with the following field which is applicable for all the logs:
 * globalPayloadFrequencySeconds - Number of seconds after which the logs payloads are posted. You can override this at each log level.
 
 The definition for each log has the following fields:
@@ -6,7 +6,7 @@ The definition for each log has the following fields:
 | Field | Is Mandatory? | Description |
 | :---- | :------------ | :---------- |
 | name  | No           | Name of the log. The same value is sent for the `name` field in `LogRecord`. The names of all logs should be distinct. If not provided, the tool will automatically generate a name and use it. | 
-| reportingEntityCounts | Yes | Map of entity types (which should be pre-defined in [entity model definition YAML](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition)) and the number of entities of that type reporting this log.  For Example, Pod 10 implies that this log definition is posted for 10 pods randomly chosen out of total pods (as defined in Entity Model Definition). If the total payload is 10 then, for each of the 10 payloads, the log is sent for random 10 pods and not all the pods. |
+| reportingResourceCounts | Yes | Map of resource types (which should be pre-defined in [resource model definition YAML](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition)) and the number of resources of that type reporting this log.  For Example, Pod 10 implies that this log definition is posted for 10 pods randomly chosen out of total pods (as defined in Resource Model Definition). If the total payload is 10 then, for each of the 10 payloads, the log is sent for random 10 pods and not all the pods. |
 | payloadCount | Yes | The number of times this log should be posted. You can configure different payloadCount for different log definitions. |
 | severityOrderFunction | Yes | The expression that should be evaluated to obtain the severity type value of the log. See [Severity Order Functions](#severity-order-functions). | 
 | payloadFrequencySeconds | No | Number of seconds after which the log payloads are to be posted. This is an optional override; you can use globalPayloadFrequencySeconds instead. A random value is selected if both are unavailable for a log. See [Payload Frequency](#payload-frequency). | 
@@ -27,7 +27,7 @@ You can define the optional field _globalPayloadFrequencySeconds_ in the log def
 
 ### payloadFrequencySeconds Revision
 After payloadFrequencySeconds is determined for every log, it is revised to an appropriate value to rationalize the data generation as per the following formula:  
-totalPacketCount = Number_of_Reporting_entities * copyCount  
+totalPacketCount = Number_of_Reporting_resources * copyCount  
 IF (totalPacketCount >=2000 && totalPacketCount <= 25000) THEN payloadFrequencySeconds = 30  
 IF (totalPacketCount >=25000 && totalPacketCount <= 80000) THEN payloadFrequencySeconds = 60  
 IF (totalPacketCount >=80000) THEN payloadFrequencySeconds = 90  
@@ -41,7 +41,7 @@ This is done so that threads do not crash due to overload.
 
 ## Severity Order Functions
 The severityOrderFunction field specified for each log evaluates the severity type of that log. The value function expression specified for each log packet must be one of the defined custom expression methods that should return a severity (type String) value when evaluated using the Jakarta Expression Language (JEL) processor.  
-All the entities that report the log to get the same severity value in the same payload. The log generator thread for each log is invoked every X (payloadFrequencySeconds) seconds and that log is reported in each invocation, for all of the entities specified in the definition. Before this happens, the severityOrderfunction is evaluated for the log and the same value is provided to all the entities. Next time the thread is invoked, the value is updated based on the expression provided in the severityOrderfunction. This is done to optimise functional testing scenarios and the tool's performance.  
+All the resources that report the log to get the same severity value in the same payload. The log generator thread for each log is invoked every X (payloadFrequencySeconds) seconds and that log is reported in each invocation, for all of the resources specified in the definition. Before this happens, the severityOrderfunction is evaluated for the log and the same value is provided to all the resources. Next time the thread is invoked, the value is updated based on the expression provided in the severityOrderfunction. This is done to optimise functional testing scenarios and the tool's performance.  
 Use the following methods to evaluate the severity type for the log:  
 | Method | Description |
 | :----- | :---------- |
