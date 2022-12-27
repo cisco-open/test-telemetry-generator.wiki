@@ -1,10 +1,10 @@
 To run the telemetry generator in CLI mode, you will need to download the fat-jar, which packages all the dependencies, from the release artifacts. The options accepted by the CLI are of two categories as described below.
 
 ## Input definitions
-As mentioned in the [User Guide](https://github.com/cisco-open/test-telemetry-generator/wiki/User-Guide), the first pre-requisite to using the tool is preparing the [entity definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition) and at least one of [metrics](https://github.com/cisco-open/test-telemetry-generator/wiki/Metrics-Definition), [logs](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition) and [trace definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition) YAML files. If you are running a quick experiment or PoC, you may re-use the [example definition](https://github.com/cisco-open/test-telemetry-generator/tree/master/example-definitions) files. Once the YAML files are ready, they can be passed to the tool using the below options:  
+As mentioned in the [User Guide](https://github.com/cisco-open/test-telemetry-generator/wiki/User-Guide), the first pre-requisite to using the tool is preparing the [resource definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition) and at least one of [metrics](https://github.com/cisco-open/test-telemetry-generator/wiki/Metrics-Definition), [logs](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition) and [trace definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition) YAML files. If you are running a quick experiment or PoC, you may re-use the [example definition](https://github.com/cisco-open/test-telemetry-generator/tree/master/example-definitions) files. Once the YAML files are ready, they can be passed to the tool using the below options:  
 | Short form option | Long form option | Description |
 | :---------------- | :--------------- | :---------- |
-| e | entityDefinition | Path to the entity definition YAML file. |
+| r | resourceDefinition | Path to the resource definition YAML file. |
 | m | metricDefinition | Path to the metric definition YAML file. |
 | l | logDefinition | Path to the log definition YAML file. |
 | s | spanDefinition | Path to the spans/traces definition YAML file. |
