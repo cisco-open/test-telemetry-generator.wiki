@@ -1,4 +1,4 @@
-The traces definition YAML file is used to define all the traces & spans that the data generator should generate for the specified resources. A live example of the definition file is available [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/trace-definition.yaml).
+The traces definition YAML file is used to define all the traces & spans that the data generator should generate for the specified resources. A live example of the definition file is available [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/qa/trace-definition.yaml).
 
 The definition file must define 3 sections:
 * **traceCompletionTimeoutSecs**: An integer value representing the number of seconds within which all the spans of a trace tree must be sent. This is usually defined by the platform where the spans data is being sent. 
