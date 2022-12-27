@@ -4,8 +4,8 @@ In this mode, you can add the JAR file from the release as a dependency in your 
 * [As a CLI](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-CLI)  
 This mode is for use cases where you just want to post the data to an endpoint from the command-line and not write any code for it. To do this, please use the fat-jar from the release artifacts which will have all the 3rd-party dependencies included.  
 
-Whichever mode you prefer, the tool needs to understand the schema/spec of the data you want to post, i.e. what kind of resources/entities, metrics, logs and traces data. This is done by providing what we call definition files for each of these in the YAML format. The entity/resource definition file must be provided while at least one of the metrics, logs or traces definition can be provided based on your requirements. Read more about these here:
-* [Entity model definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition)
+Whichever mode you prefer, the tool needs to understand the schema/spec of the data you want to post, i.e. what kind of resources, metrics, logs and traces data. This is done by providing what we call definition files for each of these in the YAML format. The resource definition file must be provided while at least one of the metrics, logs or traces definition can be provided based on your requirements. Read more about these here:
+* [Resource model definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition)
 * [Metrics definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Metrics-Definition)
 * [Logs definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition)
 * [Traces definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition)
