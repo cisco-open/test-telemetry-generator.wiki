@@ -14,18 +14,18 @@ In this mode, you can download the JAR file from the release artifacts and impor
 
 ## Pre-requisites
 ### Input definitions
-As mentioned in the [User Guide](https://github.com/cisco-open/test-telemetry-generator/wiki/User-Guide), the first pre-requisite to using the tool is preparing the [entity definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Entity-Model-Definition) and at least one of [metrics](https://github.com/cisco-open/test-telemetry-generator/wiki/Metrics-Definition), [logs](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition) and [trace definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition) YAML files. If you are running a quick experiment or PoC, you may re-use the [example definition](https://github.com/cisco-open/test-telemetry-generator/tree/master/example-definitions) files.  
+As mentioned in the [User Guide](https://github.com/cisco-open/test-telemetry-generator/wiki/User-Guide), the first pre-requisite to using the tool is preparing the [resource definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition) and at least one of [metrics](https://github.com/cisco-open/test-telemetry-generator/wiki/Metrics-Definition), [logs](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition) and [trace definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition) YAML files. If you are running a quick experiment or PoC, you may re-use the [example definition](https://github.com/cisco-open/test-telemetry-generator/tree/master/example-definitions) files.  
 Once you have the YAML files ready, an instance of `GeneratorInput` can be initialized as follows:  
 ```
-GeneratorInput generatorInput = new GeneratorInput.YAMLFilesBuilder(ENTITIES_YAML)
+GeneratorInput generatorInput = new GeneratorInput.YAMLFilesBuilder(RESOURCES_YAML)
     .withMetricDefinitionYAML(METRICS_YAML)
     .withLogDefinitionYAML(LOGS_YAML)
     .withTraceDefinitionYAML(TRACES_YAML)
     .build();
 ```
-There may be cases where you want to programmatically modify the content of these YAML files before they are consumed by the generator. To do this, you can deserialize them into the corresponding [Entities](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/dto/Entities.java), [Metrics](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/metrics/dto/Metrics.java), [Logs](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/logs/dto/Logs.java) and [Traces](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/traces/dto/Traces.java) DTOs and after the modification call the `DTOBuilder` instead of the `YAMLBuilder` to initialize the `GeneratorInput`.  
+There may be cases where you want to programmatically modify the content of these YAML files before they are consumed by the generator. To do this, you can deserialize them into the corresponding [Resources](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/dto/Resources.java), [Metrics](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/metrics/dto/Metrics.java), [Logs](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/logs/dto/Logs.java) and [Traces](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/traces/dto/Traces.java) DTOs and after the modification call the `DTOBuilder` instead of the `YAMLBuilder` to initialize the `GeneratorInput`.  
 ```
-GeneratorInput generatorInput = new GeneratorInput.DTOBuilder(entities)
+GeneratorInput generatorInput = new GeneratorInput.DTOBuilder(resources)
     .withMetricDefinitions(metrics)
     .withLogDefinitions(logs)
     .withTraceDefinitions(traces)
@@ -91,7 +91,7 @@ private ConcurrentMap<String, List<Boolean>> tracesResponses;
 ```
 
 The keys for these are composed as follows:  
-* The metrics are grouped by the reporting entity/resource so that all the metrics for a certain entity type are in the same payload. Further, if the metrics have different payload count and/or payload frequency, they will be grouped separately into different threads. So the key for storing metrics payloads and the statuses of those payloads would be `entity_type::payload_frequency::payload_count`.
+* The metrics are grouped by the reporting resource so that all the metrics for a certain resource type are in the same payload. Further, if the metrics have different payload count and/or payload frequency, they will be grouped separately into different threads. So the key for storing metrics payloads and the statuses of those payloads would be `resource_type::payload_frequency::payload_count`.
 * The logs are simply grouped by their name. In case you did not provide a name, the telemetry generator would have automatically set a name/id for it.
 * The traces are grouped by the name of the root span. However, if a high copy count was provided, they may be split into different threads and each of them will have a separate key like `root_span::group::0`, `root_span::group::1` and so on.  
 
