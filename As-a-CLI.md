@@ -18,9 +18,18 @@ As of the first release, we support posting to any target environment over REST 
 | authMode   | Yes | Authorization mode. Valid values - none, basic. |
 | username   | No | Username for the basic authorization. Mandatory if authMode=basic. |
 | password   | No | Password for the basic authorization. Mandatory if authMode=basic. |
-| restURL    | No  | Endpoint URL, only required if you want to post the data using REST APIs. |
+| restURL    | No  | Object indicating endpoint URL(s) to post metrics, logs & traces.  |
 | grpchost   | No  | gRPC host, only required if you want to post the data using gRPC. |
 | grpcport   | No  | gRPC port, only required if you want to post the data using gRPC. |
+
+The restURL object has the following fields:
+| Field Name | Is Mandatory? | Description |
+| :--------- | :------------ | :---------- |
+| baseURL    | Yes           | The base URL where metrics, logs & traces can be posted. |
+| metricsPath | No | Optional suffix for the baseURL in case the metrics endpoint is different. |
+| logsPath | No | Optional suffix for the baseURL in case the logs endpoint is different. |
+| tracesPath | No | Optional suffix for the baseURL in case the traces endpoint is different. |
+[This example](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/cli-target-rest.yaml) should clarify any doubts.
 
 Once you have this YAML ready, this should be provided to the CLI, along with the input definitions, using the below option:  
 | Short form option | Long form option | Description |
