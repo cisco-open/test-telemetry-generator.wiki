@@ -1,4 +1,4 @@
-The resource model definition YAML is used by the test data generator tool to understand and generate all of the resources for which the metrics/logs/traces data is generated. The YAML file consists of a list of resource definitions and each item in the list describes the type of resource to be generated. A live example is available [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/qa/resource-definition.yaml).
+The resource model definition YAML/JSON input is used by the test data generator tool to understand and generate all of the resources for which the metrics/logs/traces data is generated. The input file consists of a list of resource definitions and each item in the list describes the type of resource to be generated. Live examples are available [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/).
 
 In the definition of each resource the following fields must be provided:
 | Field | Description |
