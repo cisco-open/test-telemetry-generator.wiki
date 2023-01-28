@@ -12,7 +12,7 @@
 
   If you see a message like the following in the logs:  
 `<X> of <TOTAL> <METRICS/EVENTS/TRACES> payloads posted. <Y%> of the expected total time elapsed. Execution stopped due to timeout.`  
-It means that one or more of the data posting threads has crashed and the generator had to forcefully stop the data posting service(s) since all the payloads were not posted in the set expected amount of time. Since the data generation threads are running via the `ExecutorService`, we are unable to see the error that happened and to avoid this situation, it has been built to do deep checks on the input YAML files to fail at validation stage before starting the data generation. Therefore, this should not happen and we'd like you to open an issue with your input definition files and the `logs/generator.log` file so we can debug what maybe going wrong.
+It means that one or more of the data posting threads has crashed and the generator had to forcefully stop the data posting service(s) since all the payloads were not posted in the set expected amount of time. Since the data generation threads are running via the `ExecutorService`, we are unable to see the error that happened and to avoid this situation, it has been built to do deep checks on the input files to fail at validation stage before starting the data generation. Therefore, this should not happen and we'd like you to open an issue with your input definition files and the `logs/generator.log` file so we can debug what maybe going wrong.
 
 </details>
 
