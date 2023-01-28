@@ -14,8 +14,8 @@ In this mode, you can download the JAR file from the release artifacts and impor
 
 ## Pre-requisites
 ### Input definitions
-As mentioned in the [User Guide](https://github.com/cisco-open/test-telemetry-generator/wiki/User-Guide), the first pre-requisite to using the tool is preparing the [resource definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition) and at least one of [metrics](https://github.com/cisco-open/test-telemetry-generator/wiki/Metrics-Definition), [logs](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition) and [trace definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition) YAML files. If you are running a quick experiment or PoC, you may re-use the [example definition](https://github.com/cisco-open/test-telemetry-generator/tree/master/example-definitions) files.  
-Once you have the YAML files ready, an instance of `GeneratorInput` can be initialized as follows:  
+As mentioned in the [User Guide](https://github.com/cisco-open/test-telemetry-generator/wiki/User-Guide), the first pre-requisite to using the tool is preparing the [resource definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition) and at least one of [metrics](https://github.com/cisco-open/test-telemetry-generator/wiki/Metrics-Definition), [logs](https://github.com/cisco-open/test-telemetry-generator/wiki/Logs-Definition) or [trace definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Traces-Definition) input files. If you are running a quick experiment or PoC, you may re-use the [example definition](https://github.com/cisco-open/test-telemetry-generator/tree/master/example-definitions) files.  
+Once you have the input files ready, an instance of `GeneratorInput` can be initialized as follows for YAML input files:
 ```
 GeneratorInput generatorInput = new GeneratorInput.YAMLFilesBuilder(RESOURCES_YAML)
     .withMetricDefinitionYAML(METRICS_YAML)
@@ -23,7 +23,15 @@ GeneratorInput generatorInput = new GeneratorInput.YAMLFilesBuilder(RESOURCES_YA
     .withTraceDefinitionYAML(TRACES_YAML)
     .build();
 ```
-There may be cases where you want to programmatically modify the content of these YAML files before they are consumed by the generator. To do this, you can deserialize them into the corresponding [Resources](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/dto/Resources.java), [Metrics](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/metrics/dto/Metrics.java), [Logs](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/logs/dto/Logs.java) and [Traces](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/traces/dto/Traces.java) DTOs and after the modification call the `DTOBuilder` instead of the `YAMLBuilder` to initialize the `GeneratorInput`.  
+and for JSON input files:
+```
+GeneratorInput generatorInput = new GeneratorInput.JSONFilesBuilder(RESOURCES_JSON)
+    .withMetricDefinitionJSON(METRICS_JSON)
+    .withLogDefinitionJSON(LOGS_JSON)
+    .withTraceDefinitionJSON(TRACES_JSON)
+    .build();
+```
+There may be cases where you want to programmatically modify the content of these input files before they are consumed by the generator. To do this, you can deserialize them into the corresponding [Resources](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/dto/Resources.java), [Metrics](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/metrics/dto/Metrics.java), [Logs](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/logs/dto/Logs.java) and [Traces](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/traces/dto/Traces.java) DTOs and after the modification call the `DTOBuilder` instead of the `YAMLBuilder` or `JSONBuilder` to initialize the `GeneratorInput`.  
 ```
 GeneratorInput generatorInput = new GeneratorInput.DTOBuilder(resources)
     .withMetricDefinitions(metrics)
