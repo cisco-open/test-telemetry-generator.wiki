@@ -1,4 +1,4 @@
-The logs definition YAML file defines all the logs that the data generator should generate for the specified resources. Each log type to be generated is defined in this file along with the following field which is applicable for all the logs:
+The logs definition input file defines all the logs that the data generator should generate for the specified resources. Each log type to be generated is defined in this file along with the following field which is applicable for all the logs:
 * globalPayloadFrequencySeconds - Number of seconds after which the logs payloads are posted. You can override this at each log level.
 
 The definition for each log has the following fields:
@@ -6,7 +6,7 @@ The definition for each log has the following fields:
 | Field | Is Mandatory? | Description |
 | :---- | :------------ | :---------- |
 | name  | No           | Name of the log. The same value is sent for the `name` field in `LogRecord`. The names of all logs should be distinct. If not provided, the tool will automatically generate a name and use it. | 
-| reportingResourceCounts | Yes | Map of resource types (which should be pre-defined in [resource model definition YAML](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition)) and the number of resources of that type reporting this log.  For Example, Pod 10 implies that this log definition is posted for 10 pods randomly chosen out of total pods (as defined in Resource Model Definition). If the total payload is 10 then, for each of the 10 payloads, the log is sent for random 10 pods and not all the pods. |
+| reportingResourceCounts | Yes | Map of resource types (which should be pre-defined in [resource model definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition)) and the number of resources of that type reporting this log.  For Example, Pod 10 implies that this log definition is posted for 10 pods randomly chosen out of total pods (as defined in Resource Model Definition). If the total payload is 10 then, for each of the 10 payloads, the log is sent for random 10 pods and not all the pods. |
 | payloadCount | Yes | The number of times this log should be posted. You can configure different payloadCount for different log definitions. |
 | severityOrderFunction | Yes | The expression that should be evaluated to obtain the severity type value of the log. See [Severity Order Functions](#severity-order-functions). | 
 | payloadFrequencySeconds | No | Number of seconds after which the log payloads are to be posted. This is an optional override; you can use globalPayloadFrequencySeconds instead. A random value is selected if both are unavailable for a log. See [Payload Frequency](#payload-frequency). | 
@@ -17,7 +17,7 @@ The definition for each log has the following fields:
 
 
 ## Payload Frequency 
-You can define the optional field _globalPayloadFrequencySeconds_ in the log definition YAML file. It is the payload frequency to be used for all the logs that do not have payloadFrequencySeconds defined. The following table shows how the payload frequency is selected in different cases.
+You can define the optional field _globalPayloadFrequencySeconds_ in the log definition file. It is the payload frequency to be used for all the logs that do not have payloadFrequencySeconds defined. The following table shows how the payload frequency is selected in different cases.
 | payloadFrequencySeconds defined at the log level? | globalPayloadFrequencySeconds is defined? | Value selected |
 | :----------- | :-------------- | :------------ |
 | Yes | No | payloadFrequencySeconds defined at the log level |
