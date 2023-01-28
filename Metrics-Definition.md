@@ -1,15 +1,15 @@
-The metrics definition YAML file is used to define all the metrics that the data generator should generate for the specified resources. Each metric type to be generated is defined in this file along with the following two fields which are applicable for all the metrics:
+The metrics definition input file is used to define all the metrics that the data generator should generate for the specified resources. Each metric type to be generated is defined in this file along with the following two fields which are applicable for all the metrics:
 * _payloadFrequencySeconds_: Number of seconds after which the metrics payloads are posted. You can override this at each metric level.
 * _payloadCount_: Number of payloads to be posted. You can override this at each metric level.  
 
-A live example of the definition file is available [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/qa/metric-definition.yaml).  The definition for each metric has the following fields:
+Love examples of the definition file are available [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/example-definitions/).  The definition for each metric has the following fields:
 | Field | Is Mandatory? | Description |
 | :---- | :------------ | :---------- |
 | name  | Yes           | Name of the metric; is sent as it is in the OTel packet. |
 | unit  | Yes           | Unit of the metric; is sent as it is in the OTel packet. |
 | otelType | Yes        | OpenTelemetry metric type. Supported types are: summary, sum, gauge. |
 | valueFunction | Yes   | Arithmetic expression to be evaluated to obtain the metric value. See [Value Function Expressions](#value-function-expressions). |
-| reportingResources | Yes | List of resource names (which are defined in [resource model definition YAML](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition)) that should report this metric. |
+| reportingResources | Yes | List of resource names (which are defined in [resource model definition](https://github.com/cisco-open/test-telemetry-generator/wiki/Resource-Model-Definition)) that should report this metric. |
 | aggregationTemporality | Yes, only valid if otelType = sum | Aggregation temporality of this sum metric. Valid values: delta, cumulative. |
 | quantiles | Yes, only valid if otelType = summary | Quantiles/Percentiles for which the corresponding values have to be sent for the summary type of metrics. |
 | isMonotonic | No, only valid if otelType = sum | Indicates if the value of this sum metric always increases. |
