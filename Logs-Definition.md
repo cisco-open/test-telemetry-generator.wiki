@@ -11,6 +11,7 @@ The definition for each log has the following fields:
 | severityOrderFunction | Yes | The expression that should be evaluated to obtain the severity type value of the log. See [Severity Order Functions](#severity-order-functions). | 
 | payloadFrequencySeconds | No | Number of seconds after which the log payloads are to be posted. This is an optional override; you can use globalPayloadFrequencySeconds instead. A random value is selected if both are unavailable for a log. See [Payload Frequency](#payload-frequency). | 
 | attributes | No | List of key-value pairs in the format <ATTRIBUTE_NAME, VALUE_EXPRESSION> where each pair defines an attribute to be sent for this log and an expression that is evaluated to generate the value for that attribute. See [Attribute Value Expressions](https://github.com/cisco-open/test-telemetry-generator/wiki/Attribute-Value-Expressions-for-Metrics,-Logs-&-Traces). | 
+| copyResourceAttributes | No | A set of attribute names defined in the reporting resource(s) which should be copied to the log attributes. If the attribute is not available in the reporting resource, it will be sent with an empty string value. |
 
 
 ***
