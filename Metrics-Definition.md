@@ -15,6 +15,7 @@ Love examples of the definition file are available [here](https://github.com/cis
 | isMonotonic | No, only valid if otelType = sum | Indicates if the value of this sum metric always increases. |
 | isDouble | No | Double values are generated for the metric if set to true. Values for the summary type of metric are always double. |
 | attributes | No | List of key-value pairs in the format <ATTRIBUTE_NAME, VALUE_EXPRESSION> where each pair defines an attribute to be sent for this span and an expression that should be evaluated to generate the value for that attribute. See [Attribute Value Expressions](https://github.com/cisco-open/test-telemetry-generator/wiki/Attribute-Value-Expressions-for-Metrics,-Logs-&-Traces). | 
+| copyResourceAttributes | No | A set of attribute names defined in the reporting resource(s) which should be copied to the metric attributes. If the attribute is not available in the reporting resource, it will be sent with an empty string value. |
 | payloadFrequencySeconds | No | Optional override for this metric to specify the number of seconds after which this metric is posted. If not specified, the global payloadFrequencySeconds is used. | 
 | payloadCount | No | Optional override for this metric to specify the number of times this metric is posted. If not specified, the global payloadCount is used. | 
 
