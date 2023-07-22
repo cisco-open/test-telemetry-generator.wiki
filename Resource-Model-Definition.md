@@ -48,6 +48,7 @@ The lists generated on subsequent calls are: ["abc1", "10.10.111.1", "xyz", 2 ],
 * Map → `'{"app": alphanumericSequence("svc-vodka"), "ip": IPv4Sequence("10.10.111.1"), "version": roundRobin(["latest", "22.5.0-142"])}'`  
 The maps generated on subsequent calls are: {"app": "svc-vodka", "ip": "10.10.111.1", "version": "latest"}, {"app": "svc-vodkb", "ip": "10.10.111.2", "version": "22.5.0-142"}, {"app": "svc-vodkc", "ip": "10.10.111.3", "version": "latest"} and so on.
 
+It is possible to implement and provide your own expression methods for attribute values generation. See [User Defined Expressions](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-library#user-defined-expressions).
 
 ***
 
@@ -82,6 +83,7 @@ node2 - pod3, pod4, pod5, pod1, pod2
 node3 - pod3, pod4  
 After the child resources run out, the expression starts picking the child resources from the beginning again. In all the mapping operations, the resources are picked in order so that the mapping is always deterministic.
 
+It is possible to implement and provide your own expression methods for parent-child distribution. See [User Defined Expressions](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-library#user-defined-expressions).
 
 ***
 
@@ -123,4 +125,6 @@ In real telemetry use cases, there are scenarios where an resource may become un
 ***
 
 ### Expressions implementation
-The attribute expressions and the children distribution expression is implemented [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/jel/methods/ResourceModelExpressions.java) while the attribute operations expressions are implemented [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/ResourceModelGenerator.java#L260).
+The attribute expressions and the children distribution expression is implemented [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/jel/methods/ResourceModelExpressions.java) while the attribute operations expressions are implemented [here](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/core/ResourceModelGenerator.java#L260). 
+
+It is possible to implement and provide your own expression methods. See [User Defined Expressions](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-library#user-defined-expressions).
