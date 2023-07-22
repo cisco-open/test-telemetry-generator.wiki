@@ -20,3 +20,5 @@ The lists generated on subsequent calls are: ["abc1", "10.10.111.1", "xyz", 2 ],
 The maps generated on subsequent calls are: {"app": "svc-vodka", "ip": "10.10.111.1", "version": "latest"}, {"app": "svc-vodkb", "ip": "10.10.111.2", "version": "22.5.0-142"}, {"app": "svc-vodkc", "ip": "10.10.111.3", "version": "latest"} and so on.
 
 Since the ELProcessor used to evaluate these expressions is not [thread safe](https://jakarta.ee/specifications/platform/9.1/apidocs/jakarta/el/elprocessor), we do not recommend concatenation of these attributes. For example: `"instance-".concat(alphanumericSequence("abc"))`.
+
+It is possible to implement and provide your own expression methods for generating attribute values. See [User Defined Expressions](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-library#user-defined-expressions).
