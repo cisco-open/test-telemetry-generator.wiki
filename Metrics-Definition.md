@@ -55,3 +55,5 @@ Second payload values → [30, 60, 120, 240, 480]
 Third payload values → [60, 120, 240, 480, 960] and so on.  
 
 If for any reason, a single value function is used for a summary metric, the same value is used with COUNT = 5 to obtain the summary statistics.
+
+It is possible to implement and provide your own expression methods for generating metric values. See [User Defined Expressions](https://github.com/cisco-open/test-telemetry-generator/wiki/As-a-library#user-defined-expressions).
