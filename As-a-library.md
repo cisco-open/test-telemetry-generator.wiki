@@ -8,6 +8,7 @@ In this mode, you can download the JAR file from the release artifacts and impor
 * [Logging](#logging)
 * [Transport Storage](#transport-storage)
 * [Programmatic monitoring of data generation](#programmatic-monitoring-of-data-generation)
+* [User Defined Expressions](#user-defined-expressions)
 
 ***
 
@@ -109,6 +110,19 @@ The keys for these are composed as follows:
 
 ## Programmatic monitoring of data generation
 By default, when the `TelemetryGenerator.runGenerator()` method is called, it will block the main thread. However, there might be cases where you want to start it in a separate thread and monitor the data generation status programmatically. To handle such cases, the [GeneratorsMonitor](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/main/java/io/opentelemetry/contrib/generator/telemetry/GeneratorsMonitor.java) class provides methods like `getMetricsCurrentPayloadCount()` to get the current number of metrics payloads that have been posted and `getMetricsTotalPayloadCount()` to get the total number of payloads to be posted as per the definitions. Similar methods are available for logs as well as traces. Also, the `killGenerator()` method helps to cleanly exit the data generation process.  
+
+
+***
+
+
+## User defined expressions
+By default, the telemetry generator provides a wide array of expressions for generating attribute values, metric values, resource parent-child mapping and more. However, if using it as a dependency, there is a way to implement and provide your own expressions in the definition files. We first implement our own expression methods ([example](https://github.com/cisco-open/test-telemetry-generator/blob/master/src/test/java/io/opentelemetry/contrib/generator/telemetry/jel/CustomExpressions.java)) and they have to be `public` and `static`. After that we can simply add a reference to the methods in the `ResourceExpressionsJELProvider` class or the `MELTExpressionsJELProvider` depending on if we are going to use the expression in resource definition or metric/log/trace definitions or both.
+```
+ResourceExpressionsJELProvider.addExpression("", "", "io.opentelemetry.contrib.generator.telemetry.jel.CustomExpressions", "geometricWith2");
+MELTExpressionsJELProvider.addExpression("", "", "io.opentelemetry.contrib.generator.telemetry.jel.CustomExpressions", "geometricWith2");
+```
+This should be done before the generator is started.
+Various examples of how to do this are available in the [tests](https://github.com/cisco-open/test-telemetry-generator/tree/master/src/test/java/io/opentelemetry/contrib/generator/telemetry/jel). Also, reading more about the [ELProcessor](https://jakarta.ee/specifications/platform/9/apidocs/jakarta/el/elprocessor) class in Jakarta Expressions Language API will be helpful. 
 
 
 ***
